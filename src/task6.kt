@@ -7,15 +7,17 @@ fun main(args: Array<String>) {
         }
 
     val map = mutableMapOf<String, Int>()
-    for (w in words) {
-        map[w] = (map[w] ?: 0) + 1
+
+    for (e in args) {
+        map[e] = (map[e] ?: 0) + 1
     }
 
-    if (map.size == words.size) {
-        words.sorted().forEach { println(it) }
-    } else {
-        for ((k, v) in map) {
+    map.entries
+        .sortedWith(
+            compareByDescending<Map.Entry<String, Int>> { it.value }
+                .thenBy { it.key }
+        )
+        .forEach { (k, v) ->
             println("$k $v")
         }
-    }
 }

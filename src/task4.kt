@@ -1,5 +1,5 @@
 fun main(args: Array<String>) {
-    val map = mutableMapOf<String, Int>()
+    val map = sortedMapOf<String, Int>()
     for (e in args) {
         map[e] = (map[e] ?: 0) + 1
     }
